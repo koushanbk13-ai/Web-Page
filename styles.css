@@ -1,0 +1,238 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #3e3e3e;
+    color: #FFFFFF;
+}
+
+/* Top Navigation Bar */
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(238, 230, 230, 0.1);
+    background-color: rgba(45, 45, 45, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo-link {
+    justify-self: start;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+.brand-title {
+    justify-self: center;
+    margin: 0;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #E5A93C;
+}
+
+.brand-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Top-Right Links */
+.nav-links {
+    justify-self: end;
+    display: flex;
+    gap: 22px;
+}
+
+.nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #E5A93C;
+}
+
+/* Intro Box */
+.content-box {
+    padding: 36px 24px 20px;
+    text-align: center;
+}
+
+h2 {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+    color: #D1D5DB;
+}
+
+.insta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #D1D5DB;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.insta-link:hover {
+    color: #E5A93C;
+}
+
+/* Combined Landscape + Portrait Masonry Gallery */
+.masonry-gallery {
+    columns: 3 280px;
+    column-gap: 12px;
+    max-width: 1200px;
+    margin: 20px auto 50px;
+    padding: 0 20px;
+}
+
+.photo-item {
+    break-inside: avoid;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #262626;
+}
+
+.photo-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.photo-item:hover img {
+    transform: scale(1.03);
+    filter: brightness(1.08);
+}
+
+/* About & Contact Sections */
+.info-section {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 36px 24px;
+    background-color: #2b2b2b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.info-section h2 {
+    color: #E5A93C;
+    margin-top: 0;
+}
+
+.info-section a {
+    color: #E5A93C;
+    text-decoration: none;
+}
+
+.copyright {
+    margin-top: 24px;
+    font-size: 12px;
+    color: #9CA3AF;
+}
+
+/* Lightbox Popup */
+#lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    cursor: zoom-out;
+}
+
+#lightbox .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #FFFFFF;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#lightbox-img {
+    max-width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+/* Mobile Layout */
+@media (max-width: 850px) {
+    .navbar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .logo-link,
+    .nav-links {
+        justify-self: center;
+    }
+}
+
+.back-btn {
+    margin-top: 24px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #E5A93C;
+    color: #E5A93C;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+    background-color: #E5A93C;
+    color: #0A0A0A;
+}
+
+.about-photo {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    border: 2px solid #E5A93C;
+    margin: 12px auto 20px;
+    display: block;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}

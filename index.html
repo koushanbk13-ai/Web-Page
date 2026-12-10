@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koushan Lense | GS Foto</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Top Header: Logo Left, Name Center, Links Top-Right -->
+    <header class="navbar">
+        <a href="#" onclick="showGallery('all')" class="logo-link">
+            <img src="Image/Logo.jpg" class="logo" alt="My Logo">
+        </a>
+
+        <h1 class="brand-title">
+            <a href="#" onclick="showGallery('all')">KOUSHAN LENSE</a>
+        </h1>
+
+        <nav class="nav-links">
+            <a onclick="showGallery('people', this)">People</a>
+            <a onclick="showGallery('places', this)">Places</a>
+            <a onclick="showSection('about', this)">About</a>
+            <a onclick="showSection('contact', this)">Contact</a>
+        </nav>
+    </header>
+
+    <!-- GALLERY VIEW (Visible by default) -->
+    <main id="gallery-view">
+        <div class="content-box">
+            <h2>My Gallery</h2>
+            <p class="font-mono">GS FOTO</p>
+
+            <a href="https://instagram.com/cauxan_gs" target="_blank" class="insta-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+                <span>@cauxan_gs</span>
+            </a>
+        </div>
+
+        <div class="masonry-gallery" id="gallery">
+            <div class="photo-item" data-category="people"><img src="Image/photo1.jpg" alt="Photo 1"></div>
+            <div class="photo-item" data-category="places"><img src="Image/photo7.jpg" alt="Photo 7"></div>
+            <div class="photo-item" data-category="people"><img src="Image/photo2.jpg" alt="Photo 2"></div>
+            <div class="photo-item" data-category="places"><img src="Image/Photo8.JPG" alt="Photo 8"></div>
+            <div class="photo-item" data-category="people"><img src="Image/photo3.jpg" alt="Photo 3"></div>
+            <div class="photo-item" data-category="places"><img src="Image/Photo9.jpg" alt="Photo 9"></div>
+            <div class="photo-item" data-category="people"><img src="Image/photo4.jpg" alt="Photo 4"></div>
+            <div class="photo-item" data-category="places"><img src="Image/Photo10.jpg" alt="Photo 10"></div>
+            <div class="photo-item" data-category="people"><img src="Image/photo5.jpg" alt="Photo 5"></div>
+            <div class="photo-item" data-category="places"><img src="Image/Photo11.jpg" alt="Photo 11"></div>
+            <div class="photo-item" data-category="people"><img src="Image/photo6.jpg" alt="Photo 6"></div>
+            <div class="photo-item" data-category="places"><img src="Image/Photo12.jpg" alt="Photo 12"></div>
+        </div>
+    </main>
+
+    <!-- ABOUT VIEW (Hidden until "About" is clicked) -->
+    <section id="about" class="info-section" style="display: none;">
+        <h2>About // GS Foto</h2>
+        <p>
+            I want to capture moments that move me something meaningful, honest, and enduring. My journey behind the
+            lens is rooted in continuous growth: exploring the quiet stillness of landscapes, the raw energy of events,
+            and the stories hidden in everyday architecture. Whether experimenting with moody tones on a dark canvas or
+            refining my craft frame by frame, I’m driven by the process of learning, creating, and sharing what I see
+            along the way. The perspective keeps evolving, and the curiosity never stops.
+        </p>
+        <img src="Image/My Photo.jpg" alt="Koushan Portrait" class="about-photo">
+        <button onclick="showGallery('all')" class="back-btn">← Back to Gallery</button>
+    </section>
+
+    <!-- CONTACT VIEW (Hidden until "Contact" is clicked) -->
+    <section id="contact" class="info-section" style="display: none;">
+        <h2>Contact</h2>
+        <p class="font-mono">
+            Instagram: <a href="https://instagram.com/cauxan_gs" target="_blank">@cauxan_gs</a>
+        </p>
+        <p class="font-mono">
+            Email: <a href="mailto:koushanb62@gmail.com">koushanb62@gmail.com</a>
+        </p>
+        <p class="copyright">© 2026 Koushan Lense. All rights reserved.</p>
+        <button onclick="showGallery('all')" class="back-btn">← Back to Gallery</button>
+    </section>
+
+    <!-- Full-Size Lightbox Popup -->
+    <div id="lightbox" onclick="closePhoto()">
+        <span class="close-btn">×</span>
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Full Size Photo">
+    </div>
+
+    <script>
+        // Show Gallery (All, People, or Places) and hide About/Contact
+        function showGallery(category, clickedLink) {
+            document.getElementById('gallery-view').style.display = 'block';
+            document.getElementById('about').style.display = 'none';
+            document.getElementById('contact').style.display = 'none';
+
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            if (clickedLink) clickedLink.classList.add('active');
+
+            document.querySelectorAll('.photo-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Show About OR Contact and hide the Gallery
+        function showSection(sectionId, clickedLink) {
+            document.getElementById('gallery-view').style.display = 'none';
+            document.getElementById('about').style.display = 'none';
+            document.getElementById('contact').style.display = 'none';
+
+            document.getElementById(sectionId).style.display = 'block';
+
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            if (clickedLink) clickedLink.classList.add('active');
+        }
+
+        // Open photo full-size when clicked
+        document.querySelectorAll('.photo-item img').forEach(img => {
+            img.addEventListener('click', () => {
+                document.getElementById('lightbox-img').src = img.src;
+                document.getElementById('lightbox').style.display = 'flex';
+            });
+        });
+
+        function closePhoto() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePhoto();
+        });
+    </script>
+
+</body>
+
+</html>
